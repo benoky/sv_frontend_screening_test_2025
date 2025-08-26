@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server';
 import { Road, Vehicle, Observer } from '@/types/road-observer.type';
 import { ROAD_LENGTH, ROAD_WIDTH } from '@/consts/road-observer.const';
 
+// API Route를 dynamic으로 설정
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 const CENTER_LINE_RANGE = [ROAD_WIDTH - 4, ROAD_WIDTH + 4];
 const INITIAL_VEHICLE_COUNT = 100;
 const FRAME_RATE = 30; // 10 ~ 120 FPS

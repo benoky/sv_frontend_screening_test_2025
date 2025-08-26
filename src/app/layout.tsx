@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import 'voyage-design-system/dist/voyage-design-system.css';
+/* import './globals.css'; */
 
 const inter = Inter({ subsets: ['latin'] });
 
