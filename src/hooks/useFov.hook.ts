@@ -35,7 +35,7 @@ export function useFov(road: Road | null): FOVData | null {
       const fovAngle = observer.fov;
       const fovRange = 200; // FOV 범위
 
-      // 감시차량이 좌에서 우로 이동하므로 FOV는 우쪽을 향함
+      // 감시차량이 좌에서 우로 이동하므로 FOV는 오른쪽을 향함
       // 방향이 1이므로 우측 방향으로 FOV 생성
       const startAngle = 0 - fovAngle / 2; // 우측 방향에서 시작 (0도 = 우쪽)
       const endAngle = 0 + fovAngle / 2; // 우측 방향에서 끝
