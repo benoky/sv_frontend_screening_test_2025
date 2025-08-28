@@ -7,11 +7,10 @@ const config: Config = {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     './src/hooks/**/*.{js,ts,jsx,tsx}',
     './src/utils/**/*.{js,ts,jsx,tsx}',
-    './node_modules/voyage-design-system/**/*.{js,jsx,ts,tsx}',
   ],
-  important: false, // voyage-design-system과의 호환성을 위해 false로 변경
+  important: false,
   corePlugins: {
-    preflight: true, // TailwindCSS base 스타일 강제 활성화
+    preflight: true,
   },
   theme: {
     extend: {
