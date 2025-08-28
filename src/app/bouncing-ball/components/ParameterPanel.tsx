@@ -29,13 +29,13 @@ interface ParameterPanelProps {
  * @param props - ParameterPanel props
  * @returns ParameterPanel 컴포넌트
  */
-export const ParameterPanel = ({ 
-  params, 
-  onParamsChange, 
+export const ParameterPanel = ({
+  params,
+  onParamsChange,
   onReset,
   simulationState = 'idle',
-  className, 
-  compact = false 
+  className,
+  compact = false,
 }: ParameterPanelProps) => {
   const [tempParams, setTempParams] = useState<RunParams>(params);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -60,12 +60,15 @@ export const ParameterPanel = ({
   /**
    * 임시 파라미터 업데이트
    */
-  const updateTempParam = useCallback((key: keyof RunParams, value: number | boolean) => {
-    setTempParams(prev => ({
-      ...prev,
-      [key]: value,
-    }));
-  }, []);
+  const updateTempParam = useCallback(
+    (key: keyof RunParams, value: number | boolean) => {
+      setTempParams((prev) => ({
+        ...prev,
+        [key]: value,
+      }));
+    },
+    []
+  );
 
   /**
    * 파라미터 적용
@@ -90,12 +93,30 @@ export const ParameterPanel = ({
   }, [params]);
 
   // 콜백들을 미리 정의
-  const h0OnChange = useCallback((value: number) => updateTempParam('h0', value), [updateTempParam]);
-  const gOnChange = useCallback((value: number) => updateTempParam('g', value), [updateTempParam]);
-  const v0OnChange = useCallback((value: number) => updateTempParam('v0', value), [updateTempParam]);
-  const eOnChange = useCallback((value: number) => updateTempParam('e', value), [updateTempParam]);
-  const mOnChange = useCallback((value: number) => updateTempParam('m', value), [updateTempParam]);
-  const kOnChange = useCallback((value: number) => updateTempParam('k', value), [updateTempParam]);
+  const h0OnChange = useCallback(
+    (value: number) => updateTempParam('h0', value),
+    [updateTempParam]
+  );
+  const gOnChange = useCallback(
+    (value: number) => updateTempParam('g', value),
+    [updateTempParam]
+  );
+  const v0OnChange = useCallback(
+    (value: number) => updateTempParam('v0', value),
+    [updateTempParam]
+  );
+  const eOnChange = useCallback(
+    (value: number) => updateTempParam('e', value),
+    [updateTempParam]
+  );
+  const mOnChange = useCallback(
+    (value: number) => updateTempParam('m', value),
+    [updateTempParam]
+  );
+  const kOnChange = useCallback(
+    (value: number) => updateTempParam('k', value),
+    [updateTempParam]
+  );
   const airResistanceOnChange = useCallback(
     (checked: boolean) => updateTempParam('airResistanceEnabled', checked),
     [updateTempParam]
@@ -111,7 +132,8 @@ export const ParameterPanel = ({
     if (params.h0 > 100) errors.push('초기 높이는 100m 이하여야 합니다');
     if (params.g <= 0) errors.push('중력 가속도는 0보다 커야 합니다');
     if (params.g > 50) errors.push('중력 가속도는 50m/s² 이하여야 합니다');
-    if (params.e < 0 || params.e > 1) errors.push('반발계수는 0과 1 사이여야 합니다');
+    if (params.e < 0 || params.e > 1)
+      errors.push('반발계수는 0과 1 사이여야 합니다');
     if (params.m <= 0) errors.push('질량은 0보다 커야 합니다');
     if (params.m > 1000) errors.push('질량은 1000kg 이하여야 합니다');
     if (params.k < 0) errors.push('공기저항 계수는 0 이상이어야 합니다');
@@ -130,7 +152,14 @@ export const ParameterPanel = ({
     <Card className={cn('overflow-hidden', className)}>
       {/* 헤더 */}
       <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <h3 className={cn('font-semibold text-gray-800', compact ? 'text-base' : 'text-lg')}>시뮬레이션 설정</h3>
+        <h3
+          className={cn(
+            'font-semibold text-gray-800',
+            compact ? 'text-base' : 'text-lg'
+          )}
+        >
+          시뮬레이션 설정
+        </h3>
       </div>
 
       {/* 본문 */}
@@ -163,7 +192,7 @@ export const ParameterPanel = ({
             max={50}
             step={0.1}
             unit="m/s²"
-            description={`지구 표준: ${PHYSICS_CONSTANTS.EARTH_GRAVITY}m/s²`}
+            description={`지구 표준: ${PHYSICS_CONSTANTS.STANDARD_GRAVITY}m/s²`}
             disabled={simulationState === 'running'}
             compact={compact}
           />
@@ -184,12 +213,18 @@ export const ParameterPanel = ({
 
         {/* 고급 설정 */}
         <div className="space-y-4">
-          <Button onClick={() => setShowAdvanced(!showAdvanced)} variant="ghost" className="w-full justify-between p-2">
+          <Button
+            onClick={() => setShowAdvanced(!showAdvanced)}
+            variant="ghost"
+            className="w-full justify-between p-2"
+          >
             <div className="flex items-center space-x-2">
               <Target className="w-4 h-4" />
               <span>고급 설정</span>
             </div>
-            <span className="text-xs text-gray-500">{showAdvanced ? '숨기기' : '보기'}</span>
+            <span className="text-xs text-gray-500">
+              {showAdvanced ? '숨기기' : '보기'}
+            </span>
           </Button>
 
           {showAdvanced && (
@@ -222,17 +257,24 @@ export const ParameterPanel = ({
               {/* 공기저항 설정 */}
               <div className="space-y-2">
                 <div className="flex items-center space-x-3">
-                  <Switch 
-                    checked={tempParams.airResistanceEnabled} 
-                    onCheckedChange={airResistanceOnChange} 
-                    disabled={simulationState === 'running'} 
+                  <Switch
+                    checked={tempParams.airResistanceEnabled}
+                    onChange={airResistanceOnChange}
+                    disabled={simulationState === 'running'}
                   />
                   <Wind className="w-4 h-4 text-blue-600" />
-                  <span className={cn('font-medium text-gray-700', compact ? 'text-sm' : 'text-base')}>
+                  <span
+                    className={cn(
+                      'font-medium text-gray-700',
+                      compact ? 'text-sm' : 'text-base'
+                    )}
+                  >
                     공기저항 적용
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 pl-8">공기저항을 고려한 현실적인 시뮬레이션</p>
+                <p className="text-xs text-gray-500 pl-8">
+                  공기저항을 고려한 현실적인 시뮬레이션
+                </p>
               </div>
 
               {tempParams.airResistanceEnabled && (
@@ -256,7 +298,10 @@ export const ParameterPanel = ({
                     <Wind className="w-4 h-4" />
                     <span>종단 속도: </span>
                     <span className="font-mono font-semibold">
-                      {Math.sqrt((tempParams.m * tempParams.g) / tempParams.k).toFixed(2)} m/s
+                      {Math.sqrt(
+                        (tempParams.m * tempParams.g) / tempParams.k
+                      ).toFixed(2)}{' '}
+                      m/s
                     </span>
                   </div>
                 </div>
@@ -287,13 +332,21 @@ export const ParameterPanel = ({
           <Button
             onClick={applyParams}
             disabled={!canApply || simulationState === 'running'}
-            variant={canApply && simulationState !== 'running' ? 'default' : 'secondary'}
+            variant={
+              canApply && simulationState !== 'running'
+                ? 'default'
+                : 'secondary'
+            }
             className="flex-1"
           >
             적용
           </Button>
 
-          <Button onClick={revertParams} disabled={!hasChanges} variant="outline">
+          <Button
+            onClick={revertParams}
+            disabled={!hasChanges}
+            variant="outline"
+          >
             되돌리기
           </Button>
 

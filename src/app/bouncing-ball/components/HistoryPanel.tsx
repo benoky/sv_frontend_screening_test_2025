@@ -3,11 +3,24 @@
  */
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { History, Trash2, Download, Upload, BarChart3, X } from 'lucide-react';
 import type { RunRecord, ChartOptions } from '@/types/simulation.types';
 import { DateFormatter } from '@/utils/format';
 import { Formatter } from '@/utils/physics';
-import { CompareChart } from './CompareChart';
+
+// 차트 컴포넌트를 동적 import로 처리하여 번들 크기 최적화
+const CompareChart = dynamic(() => import('./CompareChart'), {
+  loading: () => (
+    <div className="flex items-center justify-center h-64 bg-gray-50 rounded-lg">
+      <div className="text-center">
+        <div className="loading-spinner mx-auto mb-2"></div>
+        <p className="text-sm text-gray-500">차트를 로딩 중...</p>
+      </div>
+    </div>
+  ),
+  ssr: false,
+});
 
 interface HistoryPanelProps {
   /** 실행 이력 */

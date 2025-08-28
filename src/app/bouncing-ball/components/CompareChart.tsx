@@ -5,18 +5,10 @@
 
 import type { ChartOptions, RunRecord } from '@/types/simulation.types';
 import { Formatter } from '@/utils/physics';
-import { useMemo } from 'react';
-import {
-  CartesianGrid,
-  Legend,
-  Line,
-  LineChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { useMemo, useState, useEffect } from 'react';
+
+// Recharts 컴포넌트들을 동적으로 import
+let RechartsComponents: any = null;
 
 interface CompareChartProps {
   /** 비교할 실행 결과들 */
@@ -48,15 +40,39 @@ const CHART_COLORS = [
  * @param props - CompareChart props
  * @returns CompareChart 컴포넌트
  */
-export const CompareChart = ({ records, options, height = 400, className }: CompareChartProps) => {
-  /**
-   * 차트 데이터 변환
-   */
+const CompareChart = ({
+  records,
+  options,
+  height = 400,
+  className,
+}: CompareChartProps) => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [recharts, setRecharts] = useState<any>(null);
+
+  // Recharts 동적 로딩 useEffect
+  useEffect(() => {
+    const loadRecharts = async () => {
+      try {
+        const rechartsModule = await import('recharts');
+        setRecharts(rechartsModule);
+      } catch (error) {
+        console.error('Failed to load recharts:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadRecharts();
+  }, []);
+
+  // 모든 hooks를 최상단에서 호출
   const chartData = useMemo(() => {
-    if (records.length === 0) return [];
+    if (!recharts || records.length === 0) return [];
 
     // 모든 레코드의 시간 범위 확인
-    const maxTime = Math.max(...records.map(record => record.data[record.data.length - 1]?.t || 0));
+    const maxTime = Math.max(
+      ...records.map((record) => record.data[record.data.length - 1]?.t || 0)
+    );
 
     // 시간 스텝 생성 (0.05초 간격)
     const timeStep = 0.05;
@@ -66,7 +82,7 @@ export const CompareChart = ({ records, options, height = 400, className }: Comp
     }
 
     // 각 시간 포인트에서 각 레코드의 값 보간
-    return timePoints.map(time => {
+    return timePoints.map((time) => {
       const dataPoint: any = { time };
 
       records.forEach((record, index) => {
@@ -106,7 +122,7 @@ export const CompareChart = ({ records, options, height = 400, className }: Comp
 
       return dataPoint;
     });
-  }, [records, options.type]);
+  }, [recharts, records, options.type]);
 
   /**
    * Y축 라벨 포맷터
@@ -226,6 +242,34 @@ export const CompareChart = ({ records, options, height = 400, className }: Comp
     return `시간 (${options.units.time})`;
   }, [options.type, options.units]);
 
+  // 로딩 중이거나 recharts가 없을 때
+  if (isLoading || !recharts) {
+    return (
+      <div
+        className="flex items-center justify-center bg-gray-50 rounded-lg"
+        style={{ height }}
+      >
+        <div className="text-center">
+          <div className="loading-spinner mx-auto mb-2"></div>
+          <p className="text-sm text-gray-500">차트를 로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // recharts 컴포넌트 구조 분해
+  const {
+    ResponsiveContainer,
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ReferenceLine,
+  } = recharts;
+
   if (records.length === 0) {
     return (
       <div className={className} style={{ height }}>
@@ -241,13 +285,17 @@ export const CompareChart = ({ records, options, height = 400, className }: Comp
       {/* 차트 제목 */}
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-gray-800">{chartTitle}</h3>
-        <p className="text-sm text-gray-600">{records.length}개 실험 결과 비교</p>
+        <p className="text-sm text-gray-600">
+          {records.length}개 실험 결과 비교
+        </p>
       </div>
 
       {/* 차트 */}
       <ResponsiveContainer width="100%" height={height}>
         <LineChart data={chartData}>
-          {options.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />}
+          {options.showGrid && (
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+          )}
 
           <XAxis
             dataKey="time"
@@ -277,7 +325,9 @@ export const CompareChart = ({ records, options, height = 400, className }: Comp
           {options.showTooltip && (
             <Tooltip
               formatter={formatTooltip}
-              labelFormatter={label => `${xAxisLabel}: ${formatXAxis(label as number)}`}
+              labelFormatter={(label) =>
+                `${xAxisLabel}: ${formatXAxis(label as number)}`
+              }
               contentStyle={{
                 backgroundColor: 'white',
                 border: '1px solid #d1d5db',
@@ -289,7 +339,7 @@ export const CompareChart = ({ records, options, height = 400, className }: Comp
 
           {options.showLegend && (
             <Legend
-              formatter={value => {
+              formatter={(value) => {
                 const recordIndex = parseInt(value.split('_')[1]);
                 const record = records[recordIndex];
                 return record ? getRecordLabel(record) : value;
@@ -359,3 +409,5 @@ function getRecordLabel(record: RunRecord): string {
   const { h0, g, e } = record.params;
   return `${timeStr} (h₀=${h0}m, g=${g}m/s², e=${e})`;
 }
+
+export default CompareChart;

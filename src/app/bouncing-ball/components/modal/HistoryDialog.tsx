@@ -3,12 +3,32 @@
  */
 
 import { useState, useMemo, useCallback } from 'react';
-import { Calendar, Clock, Trash2, CheckSquare, Square, BarChart3 } from 'lucide-react';
+import dynamic from 'next/dynamic';
+import {
+  Calendar,
+  Clock,
+  Trash2,
+  CheckSquare,
+  Square,
+  BarChart3,
+} from 'lucide-react';
 import { Button, Badge, cn } from 'voyage-design-system';
 import { Modal } from './Modal';
-import { CompareChart } from '../CompareChart';
 import { Formatter } from '@/utils/physics';
 import type { ChartOptions, RunRecord } from '@/types/simulation.types';
+
+// 차트 컴포넌트를 동적 import로 처리
+const CompareChart = dynamic(() => import('../CompareChart'), {
+  loading: () => (
+    <div className="flex items-center justify-center h-64 bg-gray-50 rounded-lg">
+      <div className="text-center">
+        <div className="loading-spinner mx-auto mb-2"></div>
+        <p className="text-sm text-gray-500">차트를 로딩 중...</p>
+      </div>
+    </div>
+  ),
+  ssr: false,
+});
 
 interface HistoryDialogProps {
   /** 모달 열기/닫기 상태 */
@@ -30,9 +50,17 @@ type ViewMode = 'list' | 'compare';
  * @param props - HistoryDialog props
  * @returns HistoryDialog 컴포넌트
  */
-export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearHistory }: HistoryDialogProps) => {
+const HistoryDialog = ({
+  open,
+  onClose,
+  history,
+  onDeleteRecord,
+  onClearHistory,
+}: HistoryDialogProps) => {
   const [viewMode, setViewMode] = useState<ViewMode>('list');
-  const [selectedRecords, setSelectedRecords] = useState<Set<string>>(new Set());
+  const [selectedRecords, setSelectedRecords] = useState<Set<string>>(
+    new Set()
+  );
   const [chartOptions, setChartOptions] = useState<ChartOptions>({
     type: 'position',
     units: { position: 'm', velocity: 'm/s', time: 's' },
@@ -52,14 +80,14 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
    * 선택된 이력들
    */
   const selectedHistoryRecords = useMemo(() => {
-    return historyList.filter(record => selectedRecords.has(record.id));
+    return historyList.filter((record) => selectedRecords.has(record.id));
   }, [historyList, selectedRecords]);
 
   /**
    * 이력 선택/해제 핸들러
    */
   const handleRecordSelection = useCallback((recordId: string) => {
-    setSelectedRecords(prev => {
+    setSelectedRecords((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(recordId)) {
         newSet.delete(recordId);
@@ -98,7 +126,7 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
    * 선택된 이력 삭제
    */
   const handleDeleteSelected = useCallback(() => {
-    selectedRecords.forEach(id => {
+    selectedRecords.forEach((id) => {
       onDeleteRecord(id);
     });
     setSelectedRecords(new Set());
@@ -112,26 +140,33 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
       return (
         <div className="text-center py-12">
           <p className="text-gray-500">실행 이력이 없습니다.</p>
-          <p className="text-sm text-gray-400 mt-2">시뮬레이션을 실행하면 이력이 여기에 표시됩니다.</p>
+          <p className="text-sm text-gray-400 mt-2">
+            시뮬레이션을 실행하면 이력이 여기에 표시됩니다.
+          </p>
         </div>
       );
     }
 
     return (
       <div className="space-y-4">
-        {historyList.map(record => (
+        {historyList.map((record) => (
           <div
             key={record.id}
             className={cn(
               'border rounded-lg p-4 cursor-pointer transition-all',
-              selectedRecords.has(record.id) ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'
+              selectedRecords.has(record.id)
+                ? 'border-blue-500 bg-blue-50'
+                : 'border-gray-200 hover:border-gray-300'
             )}
             onClick={() => handleRecordSelection(record.id)}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center">
                 {/* 선택 체크박스 */}
-                <div className="flex-shrink-0 mr-6" style={{ marginRight: '20px' }}>
+                <div
+                  className="flex-shrink-0 mr-6"
+                  style={{ marginRight: '20px' }}
+                >
                   {selectedRecords.has(record.id) ? (
                     <CheckSquare className="w-5 h-5 text-blue-600" />
                   ) : (
@@ -143,9 +178,13 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
                 <div>
                   <div className="flex items-center space-x-2 text-sm text-gray-600">
                     <Calendar className="w-4 h-4" />
-                    <span>{new Date(record.timestamp).toLocaleDateString()}</span>
+                    <span>
+                      {new Date(record.timestamp).toLocaleDateString()}
+                    </span>
                     <Clock className="w-4 h-4 ml-2" />
-                    <span>{new Date(record.timestamp).toLocaleTimeString()}</span>
+                    <span>
+                      {new Date(record.timestamp).toLocaleTimeString()}
+                    </span>
                   </div>
 
                   <div className="mt-1 flex items-center space-x-4 text-sm">
@@ -163,8 +202,12 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
 
               {/* 결과 요약 */}
               <div className="text-right text-sm">
-                <div className="text-gray-600">총 시간: {Formatter.time(record.summary.totalTime)}</div>
-                <div className="text-gray-600">최대 속도: {Formatter.velocity(record.summary.maxVelocity)}</div>
+                <div className="text-gray-600">
+                  총 시간: {Formatter.time(record.summary.totalTime)}
+                </div>
+                <div className="text-gray-600">
+                  최대 속도: {Formatter.velocity(record.summary.maxVelocity)}
+                </div>
               </div>
             </div>
           </div>
@@ -190,38 +233,53 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
           <Button
             variant={chartOptions.type === 'position' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setChartOptions(prev => ({ ...prev, type: 'position' }))}
+            onClick={() =>
+              setChartOptions((prev) => ({ ...prev, type: 'position' }))
+            }
           >
             위치-시간
           </Button>
           <Button
             variant={chartOptions.type === 'velocity' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setChartOptions(prev => ({ ...prev, type: 'velocity' }))}
+            onClick={() =>
+              setChartOptions((prev) => ({ ...prev, type: 'velocity' }))
+            }
           >
             속도-시간
           </Button>
           <Button
-            variant={chartOptions.type === 'acceleration' ? 'default' : 'outline'}
+            variant={
+              chartOptions.type === 'acceleration' ? 'default' : 'outline'
+            }
             size="sm"
-            onClick={() => setChartOptions(prev => ({ ...prev, type: 'acceleration' }))}
+            onClick={() =>
+              setChartOptions((prev) => ({ ...prev, type: 'acceleration' }))
+            }
           >
             가속도-시간
           </Button>
           <Button
             variant={chartOptions.type === 'energy' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setChartOptions(prev => ({ ...prev, type: 'energy' }))}
+            onClick={() =>
+              setChartOptions((prev) => ({ ...prev, type: 'energy' }))
+            }
           >
             에너지-시간
           </Button>
         </div>
 
         <div className="h-96 border rounded-lg bg-white">
-          <CompareChart records={selectedHistoryRecords} options={chartOptions} />
+          <CompareChart
+            records={selectedHistoryRecords}
+            options={chartOptions}
+          />
         </div>
 
-        <div className="text-sm text-gray-600">선택된 이력: {selectedHistoryRecords.length}개</div>
+        <div className="text-sm text-gray-600">
+          선택된 이력: {selectedHistoryRecords.length}개
+        </div>
       </div>
     );
   };
@@ -235,7 +293,9 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
             <div className="flex-shrink-0 space-y-4 mb-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-600">총 {historyList.length}개 이력</span>
+                  <span className="text-sm text-gray-600">
+                    총 {historyList.length}개 이력
+                  </span>
                   {selectedRecords.size > 0 && (
                     <Badge variant="info" size="sm">
                       {selectedRecords.size}개 선택됨
@@ -246,16 +306,29 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
                 <div className="flex items-center space-x-2">
                   {selectedRecords.size > 0 && (
                     <>
-                      <Button onClick={handleClearSelection} variant="outline" size="sm">
+                      <Button
+                        onClick={handleClearSelection}
+                        variant="outline"
+                        size="sm"
+                      >
                         선택 해제
                       </Button>
-                      <Button onClick={handleDeleteSelected} variant="destructive" size="sm">
+                      <Button
+                        onClick={handleDeleteSelected}
+                        variant="destructive"
+                        size="sm"
+                      >
                         <Trash2 className="w-4 h-4 mr-1" />
                         삭제
                       </Button>
                     </>
                   )}
-                  <Button onClick={handleCompare} disabled={selectedRecords.size < 2} variant="default" size="sm">
+                  <Button
+                    onClick={handleCompare}
+                    disabled={selectedRecords.size < 2}
+                    variant="default"
+                    size="sm"
+                  >
                     <BarChart3 className="w-4 h-4 mr-1" />
                     비교하기 ({selectedRecords.size}/10)
                   </Button>
@@ -266,28 +339,27 @@ export const HistoryDialog = ({ open, onClose, history, onDeleteRecord, onClearH
               {historyList.length > 0 && (
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
                   <p className="text-sm text-blue-800">
-                    💡 비교할 이력을 선택하세요 (최대 10개). 클릭하여 선택/해제할 수 있습니다.
+                    💡 비교할 이력을 선택하세요 (최대 10개). 클릭하여
+                    선택/해제할 수 있습니다.
                   </p>
                 </div>
               )}
             </div>
 
             {/* 이력 목록 - 스크롤 영역 */}
-            <div 
+            <div
               className="flex-1 border border-gray-200 rounded-lg"
               style={{ minHeight: '400px', overflowY: 'auto' }}
             >
-              <div className="p-4">
-                {renderHistoryList()}
-              </div>
+              <div className="p-4">{renderHistoryList()}</div>
             </div>
           </>
         ) : (
-          <div className="flex-1 overflow-y-auto">
-            {renderCompareChart()}
-          </div>
+          <div className="flex-1 overflow-y-auto">{renderCompareChart()}</div>
         )}
       </div>
     </Modal>
   );
 };
+
+export default HistoryDialog;
