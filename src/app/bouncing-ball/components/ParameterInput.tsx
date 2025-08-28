@@ -3,7 +3,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Input } from 'voyage-design-system';
+import { Input } from '@/components/ui';
 
 interface ParameterInputProps {
   /** 라벨 */
@@ -32,7 +32,18 @@ interface ParameterInputProps {
  * 파라미터 입력 컴포넌트 - 포커스 유지를 위한 독립 컴포넌트
  */
 export const ParameterInput = React.memo<ParameterInputProps>(
-  ({ label, value, onChange, min, max, step = 0.1, unit, description, disabled = false, compact = false }) => {
+  ({
+    label,
+    value,
+    onChange,
+    min,
+    max,
+    step = 0.1,
+    unit,
+    description,
+    disabled = false,
+    compact = false,
+  }) => {
     const inputId = `param-${label.toLowerCase().replace(/\s+/g, '-')}`;
     const [internalValue, setInternalValue] = useState(value.toString());
     const [hasFocus, setHasFocus] = useState(false);
@@ -74,21 +85,27 @@ export const ParameterInput = React.memo<ParameterInputProps>(
     }, [internalValue, value]);
 
     return (
-      <Input
-        id={inputId}
-        type="number"
-        label={`${label}${unit ? ` (${unit})` : ''}`}
-        value={internalValue}
-        onChange={handleChange}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        min={min}
-        max={max}
-        step={step}
-        disabled={disabled}
-        helperText={description}
-        size={compact ? 'sm' : 'default'}
-      />
+      <div className="space-y-2">
+        <label
+          htmlFor={inputId}
+          className="block text-sm font-medium text-gray-700"
+        >
+          {`${label}${unit ? ` (${unit})` : ''}`}
+        </label>
+        <Input
+          id={inputId}
+          type="number"
+          value={internalValue}
+          onChange={handleChange}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          min={min}
+          max={max}
+          step={step}
+          disabled={disabled}
+        />
+        {description && <p className="text-xs text-gray-500">{description}</p>}
+      </div>
     );
   }
 );

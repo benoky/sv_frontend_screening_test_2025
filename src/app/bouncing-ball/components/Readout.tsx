@@ -4,8 +4,17 @@
  */
 
 import { useMemo } from 'react';
-import { Clock, Gauge, MapPin, TrendingUp, Zap, Target, Timer, BarChart3 } from 'lucide-react';
-import { Card, Badge, cn } from 'voyage-design-system';
+import {
+  Clock,
+  Gauge,
+  MapPin,
+  TrendingUp,
+  Zap,
+  Target,
+  Timer,
+  BarChart3,
+} from 'lucide-react';
+import { Card, Badge, cn } from '@/components/ui';
 import { Formatter } from '@/utils/physics';
 import type { SimulationContextState } from '@/types/simulation.types';
 
@@ -17,7 +26,9 @@ interface ReadoutProps {
   /** 컴팩트 모드 (간소화된 표시) */
   compact?: boolean;
   /** 표시할 항목들 선택 */
-  items?: Array<'time' | 'position' | 'velocity' | 'acceleration' | 'energy' | 'summary'>;
+  items?: Array<
+    'time' | 'position' | 'velocity' | 'acceleration' | 'energy' | 'summary'
+  >;
 }
 
 /**
@@ -83,7 +94,7 @@ export const Readout = ({
     if (!realtimeData) return null;
 
     return {
-      maxVelocity: Math.max(...currentData.map(d => Math.abs(d.v))),
+      maxVelocity: Math.max(...currentData.map((d) => Math.abs(d.v))),
       totalTime: realtimeData.t,
       currentHeight: Math.max(0, simulation.params.h0 - realtimeData.y),
     };
@@ -108,7 +119,14 @@ export const Readout = ({
     <div className="flex items-center justify-between p-3 border-b border-gray-100 last:border-b-0">
       <div className="flex items-center space-x-2">
         <Icon className="w-4 h-4 text-gray-500" />
-        <span className={cn('font-medium text-gray-700', compact ? 'text-sm' : 'text-base')}>{label}</span>
+        <span
+          className={cn(
+            'font-medium text-gray-700',
+            compact ? 'text-sm' : 'text-base'
+          )}
+        >
+          {label}
+        </span>
       </div>
       <div className="flex items-center space-x-1">
         <Badge variant={variant} size="sm">
@@ -123,7 +141,14 @@ export const Readout = ({
     <Card className={cn('overflow-hidden w-80', className)}>
       {/* 헤더 */}
       <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <h3 className={cn('font-semibold text-gray-800', compact ? 'text-base' : 'text-lg')}>실시간 상태</h3>
+        <h3
+          className={cn(
+            'font-semibold text-gray-800',
+            compact ? 'text-base' : 'text-lg'
+          )}
+        >
+          실시간 상태
+        </h3>
       </div>
 
       {/* 콘텐츠 */}
@@ -145,7 +170,9 @@ export const Readout = ({
             label="현재 높이"
             value={
               realtimeData
-                ? Formatter.distance(Math.max(0, simulation.params.h0 - realtimeData.y))
+                ? Formatter.distance(
+                    Math.max(0, simulation.params.h0 - realtimeData.y)
+                  )
                 : Formatter.distance(simulation.params.h0)
             }
             variant="secondary"
@@ -157,8 +184,16 @@ export const Readout = ({
           <ReadoutItem
             icon={Gauge}
             label="현재 속도"
-            value={realtimeData ? Formatter.velocity(Math.abs(realtimeData.v)) : '0.00 m/s'}
-            variant={realtimeData && Math.abs(realtimeData.v) > 10 ? 'warning' : 'success'}
+            value={
+              realtimeData
+                ? Formatter.velocity(Math.abs(realtimeData.v))
+                : '0.00 m/s'
+            }
+            variant={
+              realtimeData && Math.abs(realtimeData.v) > 10
+                ? 'warning'
+                : 'success'
+            }
           />
         )}
 
@@ -168,7 +203,9 @@ export const Readout = ({
             icon={TrendingUp}
             label="가속도"
             value={
-              realtimeData ? Formatter.acceleration(currentAcceleration) : Formatter.acceleration(simulation.params.g)
+              realtimeData
+                ? Formatter.acceleration(currentAcceleration)
+                : Formatter.acceleration(simulation.params.g)
             }
             variant="secondary"
           />
@@ -183,7 +220,11 @@ export const Readout = ({
               value={
                 energyData
                   ? energyData.potential.toFixed(1)
-                  : (simulation.params.m * simulation.params.g * simulation.params.h0).toFixed(1)
+                  : (
+                      simulation.params.m *
+                      simulation.params.g *
+                      simulation.params.h0
+                    ).toFixed(1)
               }
               unit="J"
               variant="info"
@@ -201,7 +242,11 @@ export const Readout = ({
               value={
                 energyData
                   ? energyData.total.toFixed(1)
-                  : (simulation.params.m * simulation.params.g * simulation.params.h0).toFixed(1)
+                  : (
+                      simulation.params.m *
+                      simulation.params.g *
+                      simulation.params.h0
+                    ).toFixed(1)
               }
               unit="J"
               variant="secondary"
@@ -215,7 +260,11 @@ export const Readout = ({
             <ReadoutItem
               icon={Timer}
               label="최대 속도"
-              value={summaryStats ? Formatter.velocity(summaryStats.maxVelocity) : '0.00 m/s'}
+              value={
+                summaryStats
+                  ? Formatter.velocity(summaryStats.maxVelocity)
+                  : '0.00 m/s'
+              }
               variant="warning"
             />
           </>
@@ -231,10 +280,10 @@ export const Readout = ({
               simulation.state === 'idle'
                 ? 'secondary'
                 : simulation.state === 'running'
-                  ? 'success'
-                  : simulation.state === 'paused'
-                    ? 'warning'
-                    : 'info'
+                ? 'success'
+                : simulation.state === 'paused'
+                ? 'warning'
+                : 'info'
             }
             size="sm"
           >

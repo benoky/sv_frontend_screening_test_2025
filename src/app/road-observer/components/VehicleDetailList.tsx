@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Badge } from 'voyage-design-system';
+import { Card, Badge } from '@/components/ui';
 import { FOVData } from '@/hooks/useFov.hook';
 import { Vehicle } from '@/types/road-observer.type';
 

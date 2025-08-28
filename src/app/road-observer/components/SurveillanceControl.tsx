@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Button } from 'voyage-design-system';
+import { Card, Button } from '@/components/ui';
 
 interface SurveillanceControlProps {
   isPaused: boolean;

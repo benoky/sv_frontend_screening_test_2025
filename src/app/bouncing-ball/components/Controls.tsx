@@ -4,7 +4,7 @@
  */
 
 import { Play, Pause, Square, RotateCcw, Keyboard } from 'lucide-react';
-import { Button, Card, Badge, cn } from 'voyage-design-system';
+import { Button, Card, Badge, cn } from '@/components/ui';
 import type { SimulationState } from '@/types/simulation.types';
 
 interface ControlsProps {
@@ -86,7 +86,11 @@ export const Controls = ({
 
         {/* 키보드 단축키 힌트 */}
         {keyboardHint && (
-          <Badge variant="default" size="sm" className="absolute -top-2 -right-2 text-xs opacity-75">
+          <Badge
+            variant="default"
+            size="sm"
+            className="absolute -top-2 -right-2 text-xs opacity-75"
+          >
             {keyboardHint}
           </Badge>
         )}
@@ -118,14 +122,26 @@ export const Controls = ({
       case 'running':
         // 실행 중에는 일시정지만 제공 (재시작은 키보드로)
         buttons.push(
-          <ControlButton key="pause" icon={Pause} label="일시정지" onClick={onPause} variant="default" />
+          <ControlButton
+            key="pause"
+            icon={Pause}
+            label="일시정지"
+            onClick={onPause}
+            variant="default"
+          />
         );
         break;
 
       case 'paused':
         // 일시정지 중에는 재개와 재시작 제공
         buttons.push(
-          <ControlButton key="resume" icon={Play} label="재개" onClick={onResume} variant="primary" />,
+          <ControlButton
+            key="resume"
+            icon={Play}
+            label="재개"
+            onClick={onResume}
+            variant="primary"
+          />,
           <ControlButton
             key="restart"
             icon={RotateCcw}
@@ -171,7 +187,9 @@ export const Controls = ({
   return (
     <Card className={cn('p-4', className)}>
       {/* 제어 버튼들 */}
-      <div className="flex gap-2 flex-row flex-wrap">{renderControlButtons()}</div>
+      <div className="flex gap-2 flex-row flex-wrap">
+        {renderControlButtons()}
+      </div>
 
       {/* 키보드 단축키 안내 */}
       <div className="mt-4 pt-4 border-t border-gray-200">
@@ -183,18 +201,24 @@ export const Controls = ({
           {/* 상태별 단축키 표시 */}
           {(state === 'idle' || state === 'finished') && (
             <div className="flex items-center space-x-2">
-              <kbd className="px-2 py-1 bg-gray-100 rounded text-xs font-mono">Space ××</kbd>
+              <kbd className="px-2 py-1 bg-gray-100 rounded text-xs font-mono">
+                Space ××
+              </kbd>
               <span>시작/재시작</span>
             </div>
           )}
           {(state === 'running' || state === 'paused') && (
             <>
               <div className="flex items-center space-x-2">
-                <kbd className="px-2 py-1 bg-gray-100 rounded text-xs font-mono">Space ××</kbd>
+                <kbd className="px-2 py-1 bg-gray-100 rounded text-xs font-mono">
+                  Space ××
+                </kbd>
                 <span>재시작</span>
               </div>
               <div className="flex items-center space-x-2">
-                <kbd className="px-2 py-1 bg-gray-100 rounded text-xs font-mono">Space ×××</kbd>
+                <kbd className="px-2 py-1 bg-gray-100 rounded text-xs font-mono">
+                  Space ×××
+                </kbd>
                 <span>정지</span>
               </div>
             </>
@@ -211,10 +235,10 @@ export const Controls = ({
               state === 'idle'
                 ? 'secondary'
                 : state === 'running'
-                  ? 'success'
-                  : state === 'paused'
-                    ? 'warning'
-                    : 'info'
+                ? 'success'
+                : state === 'paused'
+                ? 'warning'
+                : 'info'
             }
             size="sm"
           >

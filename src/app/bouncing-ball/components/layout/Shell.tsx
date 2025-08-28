@@ -3,7 +3,7 @@
  */
 
 import type { ReactNode } from 'react';
-import { cn } from 'voyage-design-system';
+import { cn } from '@/components/ui';
 import { Sidebar } from './Sidebar';
 
 interface ShellProps {
@@ -31,13 +31,19 @@ interface ShellProps {
  * @param props - Shell props
  * @returns Shell 컴포넌트
  */
-export const Shell = ({ sidebar, children, onOpenHistoryDialog, simulation, historyCount = 0 }: ShellProps) => {
+export const Shell = ({
+  sidebar,
+  children,
+  onOpenHistoryDialog,
+  simulation,
+  historyCount = 0,
+}: ShellProps) => {
   return (
     <div className={cn('flex h-screen w-screen overflow-hidden bg-gray-50')}>
       {/* 왼쪽 사이드바 */}
       <div className="flex-shrink-0">
         {sidebar || (
-          <Sidebar 
+          <Sidebar
             onOpenHistoryDialog={onOpenHistoryDialog}
             state={simulation?.state || 'idle'}
             onStart={simulation?.start || (() => {})}

@@ -12,7 +12,7 @@ import {
   Square,
   BarChart3,
 } from 'lucide-react';
-import { Button, Badge, cn } from 'voyage-design-system';
+import { Button, Badge, cn } from '@/components/ui';
 import { Modal } from './Modal';
 import { Formatter } from '@/utils/physics';
 import type { ChartOptions, RunRecord } from '@/types/simulation.types';

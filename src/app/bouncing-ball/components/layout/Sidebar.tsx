@@ -3,7 +3,7 @@
  */
 
 import { History, Pause, Play, RotateCcw, Square } from 'lucide-react';
-import { Button, cn } from 'voyage-design-system';
+import { Button, cn } from '@/components/ui';
 import type { SimulationState } from '@/types/simulation.types';
 
 /**
@@ -48,14 +48,31 @@ export const Sidebar = ({
       <div className="space-y-2">
         {/* 주요 제어 버튼 (상태별) */}
         {state === 'idle' && (
-          <SidebarButton icon={Play} label="시작 (Space 더블클릭)" onClick={onStart} variant="primary" />
+          <SidebarButton
+            icon={Play}
+            label="시작 (Space 더블클릭)"
+            onClick={onStart}
+            variant="primary"
+          />
         )}
 
         {state === 'running' && (
-          <SidebarButton icon={Pause} label="일시정지" onClick={onPause} variant="secondary" />
+          <SidebarButton
+            icon={Pause}
+            label="일시정지"
+            onClick={onPause}
+            variant="secondary"
+          />
         )}
 
-        {state === 'paused' && <SidebarButton icon={Play} label="재개" onClick={onResume} variant="primary" />}
+        {state === 'paused' && (
+          <SidebarButton
+            icon={Play}
+            label="재개"
+            onClick={onResume}
+            variant="primary"
+          />
+        )}
 
         {state === 'finished' && (
           <SidebarButton
@@ -105,13 +122,17 @@ export const Sidebar = ({
       )}
     >
       {/* 시뮬레이션 제어 버튼들 */}
-      <div className="flex flex-col items-center space-y-2">{renderControlButtons()}</div>
+      <div className="flex flex-col items-center space-y-2">
+        {renderControlButtons()}
+      </div>
 
       {/* 구분선 */}
       <div className="w-8 h-px bg-gray-300" />
 
       {/* 메뉴 버튼들 */}
-      <div className="flex flex-col items-center space-y-2">{renderMenuButtons()}</div>
+      <div className="flex flex-col items-center space-y-2">
+        {renderMenuButtons()}
+      </div>
     </aside>
   );
 };
@@ -147,16 +168,18 @@ const SidebarButton = ({
           variant === 'primary'
             ? 'default'
             : variant === 'secondary'
-              ? 'secondary'
-              : variant === 'danger'
-                ? 'destructive'
-                : 'ghost'
+            ? 'secondary'
+            : variant === 'danger'
+            ? 'destructive'
+            : 'ghost'
         }
         size="icon"
         className={cn(
           'w-12 h-12 rounded-lg transition-all duration-200',
           'hover:scale-105 active:scale-95',
-          active && variant === 'ghost' && 'bg-blue-100 text-blue-600 border-2 border-blue-300',
+          active &&
+            variant === 'ghost' &&
+            'bg-blue-100 text-blue-600 border-2 border-blue-300',
           disabled && 'hover:scale-100'
         )}
         title={label}

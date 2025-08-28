@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Button } from 'voyage-design-system';
+import { Button } from '@/components/ui';
 
 export default function Home() {
   const { push } = useRouter();
@@ -25,8 +25,12 @@ export default function Home() {
           gap: '1rem',
         }}
       >
-        <Button onClick={() => push('/bouncing-ball')} variant="default">GO 1</Button>
-        <Button onClick={() => push('/road-observer')} variant="default">GO 2</Button>
+        <Button onClick={() => push('/bouncing-ball')} variant="default">
+          GO 1
+        </Button>
+        <Button onClick={() => push('/road-observer')} variant="default">
+          GO 2
+        </Button>
       </div>
     </main>
   );

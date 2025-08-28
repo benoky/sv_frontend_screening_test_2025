@@ -1,6 +1,6 @@
 'use client';
 
-import { Card } from 'voyage-design-system';
+import { Card } from '@/components/ui';
 import { FOVData } from '@/hooks/useFov.hook';
 
 interface FOVSummaryProps {

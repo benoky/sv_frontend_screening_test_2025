@@ -6,7 +6,7 @@ import { useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
-import { Button, cn } from 'voyage-design-system';
+import { Button, cn } from '@/components/ui';
 
 interface ModalProps {
   /** 모달 열기/닫기 상태 */
@@ -107,7 +107,10 @@ export const Modal = ({
   }
 
   const modalContent = (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={handleOverlayClick}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      onClick={handleOverlayClick}
+    >
       {/* 오버레이 */}
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
 
@@ -120,7 +123,7 @@ export const Modal = ({
           getSizeClasses(),
           className
         )}
-        onClick={e => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
       >
         {/* 헤더 */}
         {title && (
@@ -154,9 +157,7 @@ export const Modal = ({
         )}
 
         {/* 본문 */}
-        <div className="flex-1 min-h-0 overflow-hidden">
-          {children}
-        </div>
+        <div className="flex-1 min-h-0 overflow-hidden">{children}</div>
       </div>
     </div>
   );

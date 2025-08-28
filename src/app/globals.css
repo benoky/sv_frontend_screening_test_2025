@@ -4,8 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import 'voyage-design-system/dist/voyage-design-system.css';
-
 /* 추가 커스텀 스타일 - voyage-design-system과 함께 사용 */
 
 /* 기본 body 스타일 재정의 */

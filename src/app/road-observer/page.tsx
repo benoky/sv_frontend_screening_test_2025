@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card } from 'voyage-design-system';
+import { Card } from '@/components/ui';
 import useRoadStream from '@/hooks/useRoadStream.hook';
 import { useFov } from '@/hooks/useFov.hook';
 import { Vehicle } from '@/types/road-observer.type';

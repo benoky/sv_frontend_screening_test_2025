@@ -4,7 +4,7 @@
  */
 
 import type { ReactNode } from 'react';
-import { Card, cn } from 'voyage-design-system';
+import { Card, cn } from '@/components/ui';
 
 interface PanelProps {
   /** 패널 제목 */
@@ -31,7 +31,7 @@ export const Panel = ({ children, width = 360, className }: PanelProps) => {
       )}
       style={{ width: `${width}px` }}
     >
-      <Card className="h-full rounded-none border-0" size="sm">
+      <Card className="h-full rounded-none border-0">
         {/* 패널 본문 */}
         <div className="h-full overflow-y-auto">{children}</div>
       </Card>

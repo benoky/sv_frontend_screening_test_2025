@@ -4,7 +4,7 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import { AlertCircle, Info, Wind, Target } from 'lucide-react';
-import { Button, Card, Switch, cn } from 'voyage-design-system';
+import { Button, Card, Switch, cn } from '@/components/ui';
 import { DEFAULT_PARAMS, PHYSICS_CONSTANTS } from '@/types/simulation.types';
 import { ParameterInput } from './ParameterInput';
 import type { RunParams, SimulationState } from '@/types/simulation.types';

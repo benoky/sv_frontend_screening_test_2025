@@ -3,7 +3,7 @@
  */
 
 import { Keyboard } from 'lucide-react';
-import { Card, cn } from 'voyage-design-system';
+import { Card, cn } from '@/components/ui';
 
 interface KeyboardGuideProps {
   /** 사용자 정의 클래스명 */
@@ -17,8 +17,17 @@ interface KeyboardGuideProps {
  * @param props - KeyboardGuide props
  * @returns KeyboardGuide 컴포넌트
  */
-export const KeyboardGuide = ({ className, compact = false }: KeyboardGuideProps) => {
-  const KeyGuide = ({ keys, description }: { keys: string[]; description: string }) => (
+export const KeyboardGuide = ({
+  className,
+  compact = false,
+}: KeyboardGuideProps) => {
+  const KeyGuide = ({
+    keys,
+    description,
+  }: {
+    keys: string[];
+    description: string;
+  }) => (
     <div className="flex items-center justify-between">
       <div className="flex items-center space-x-2">
         {keys.map((key, index) => (
@@ -26,11 +35,15 @@ export const KeyboardGuide = ({ className, compact = false }: KeyboardGuideProps
             <kbd className="px-2 py-1 text-xs font-mono bg-gray-100 border border-gray-300 rounded shadow-sm">
               {key}
             </kbd>
-            {index < keys.length - 1 && <span className="mx-1 text-gray-400">+</span>}
+            {index < keys.length - 1 && (
+              <span className="mx-1 text-gray-400">+</span>
+            )}
           </span>
         ))}
       </div>
-      <span className={cn('text-gray-600', compact ? 'text-xs' : 'text-sm')}>{description}</span>
+      <span className={cn('text-gray-600', compact ? 'text-xs' : 'text-sm')}>
+        {description}
+      </span>
     </div>
   );
 
@@ -39,7 +52,10 @@ export const KeyboardGuide = ({ className, compact = false }: KeyboardGuideProps
       {/* 헤더 */}
       <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
         <h3
-          className={cn('font-semibold text-gray-800 flex items-center space-x-2', compact ? 'text-base' : 'text-lg')}
+          className={cn(
+            'font-semibold text-gray-800 flex items-center space-x-2',
+            compact ? 'text-base' : 'text-lg'
+          )}
         >
           <Keyboard className="w-4 h-4" />
           <span>키보드 조작</span>
@@ -48,8 +64,14 @@ export const KeyboardGuide = ({ className, compact = false }: KeyboardGuideProps
 
       {/* 키보드 가이드 목록 */}
       <div className="p-4 space-y-3">
-        <KeyGuide keys={['Space']} description="더블클릭: 시작/재시작/일시정지" />
-        <KeyGuide keys={['Space']} description="트리플클릭: 정지 및 파라미터 초기화" />
+        <KeyGuide
+          keys={['Space']}
+          description="더블클릭: 시작/재시작/일시정지"
+        />
+        <KeyGuide
+          keys={['Space']}
+          description="트리플클릭: 정지 및 파라미터 초기화"
+        />
       </div>
 
       {/* 안내 메시지 */}
