@@ -150,11 +150,26 @@ export const SimulationCanvas = ({
       // 공 그림자
       ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
       ctx.beginPath();
-      ctx.ellipse(ballX + 2, ballY + 2, BALL_RADIUS, BALL_RADIUS * 0.5, 0, 0, 2 * Math.PI);
+      ctx.ellipse(
+        ballX + 2,
+        ballY + 2,
+        BALL_RADIUS,
+        BALL_RADIUS * 0.5,
+        0,
+        0,
+        2 * Math.PI
+      );
       ctx.fill();
 
       // 공 본체
-      const gradient = ctx.createRadialGradient(ballX - 3, ballY - 3, 0, ballX, ballY, BALL_RADIUS);
+      const gradient = ctx.createRadialGradient(
+        ballX - 3,
+        ballY - 3,
+        0,
+        ballX,
+        ballY,
+        BALL_RADIUS
+      );
       gradient.addColorStop(0, '#fbbf24');
       gradient.addColorStop(1, '#f59e0b');
 
@@ -171,8 +186,11 @@ export const SimulationCanvas = ({
       // 속도 벡터 표시 (실행 중일 때만)
       if (state === 'running' && simulation.currentVelocity !== 0) {
         const velocityScale = 0.5; // 속도 벡터 스케일
-        const velocityLength = Math.abs(simulation.currentVelocity) * velocityScale;
-        const velocityEndY = ballY + (simulation.currentVelocity > 0 ? velocityLength : -velocityLength);
+        const velocityLength =
+          Math.abs(simulation.currentVelocity) * velocityScale;
+        const velocityEndY =
+          ballY +
+          (simulation.currentVelocity > 0 ? velocityLength : -velocityLength);
 
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 3;
@@ -211,7 +229,15 @@ export const SimulationCanvas = ({
       ctx.textAlign = 'left';
       ctx.fillText('시작점', ballX + 20, startY + 4);
     }
-  }, [simulation, width, height, physicsToCanvas, showGrid, showAxisLabels, showTrail]);
+  }, [
+    simulation,
+    width,
+    height,
+    physicsToCanvas,
+    showGrid,
+    showAxisLabels,
+    showTrail,
+  ]);
 
   /**
    * 캔버스 업데이트 효과
