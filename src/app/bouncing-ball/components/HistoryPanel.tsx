@@ -58,7 +58,7 @@ export const HistoryPanel = ({
   const handleFileImport = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      onImportHistory(file).catch(error => {
+      onImportHistory(file).catch((error) => {
         console.error('파일 가져오기 실패:', error);
         alert('파일을 가져오는 중 오류가 발생했습니다.');
       });
@@ -71,8 +71,10 @@ export const HistoryPanel = ({
    * 레코드 선택 토글
    */
   const toggleRecordSelection = (id: string) => {
-    setSelectedRecords(prev =>
-      prev.includes(id) ? prev.filter(recordId => recordId !== id) : [...prev, id]
+    setSelectedRecords((prev) =>
+      prev.includes(id)
+        ? prev.filter((recordId) => recordId !== id)
+        : [...prev, id]
     );
   };
 
@@ -83,7 +85,7 @@ export const HistoryPanel = ({
     if (selectedRecords.length === history.length) {
       setSelectedRecords([]);
     } else {
-      setSelectedRecords(history.map(record => record.id));
+      setSelectedRecords(history.map((record) => record.id));
     }
   };
 
@@ -99,15 +101,19 @@ export const HistoryPanel = ({
   /**
    * 비교할 레코드들 필터링
    */
-  const selectedRecordData = history.filter(record => selectedRecords.includes(record.id));
+  const selectedRecordData = history.filter((record) =>
+    selectedRecords.includes(record.id)
+  );
 
   if (isLoading) {
     return (
-      <div className={`bg-white border border-gray-200 rounded-lg shadow-sm p-4 ${className}`}>
+      <div
+        className={`bg-white border border-gray-200 rounded-lg shadow-sm p-4 ${className}`}
+      >
         <div className="animate-pulse">
           <div className="h-6 bg-gray-200 rounded mb-4"></div>
           <div className="space-y-2">
-            {[1, 2, 3].map(i => (
+            {[1, 2, 3].map((i) => (
               <div key={i} className="h-4 bg-gray-200 rounded"></div>
             ))}
           </div>
@@ -117,9 +123,11 @@ export const HistoryPanel = ({
   }
 
   return (
-    <div className={`bg-white border border-gray-200 rounded-lg shadow-sm ${className}`}>
+    <div
+      className={`bg-white border border-gray-200 rounded-lg shadow-sm ${className}`}
+    >
       {/* 헤더 */}
-      <div 
+      <div
         className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors"
         onClick={() => setIsExpanded(!isExpanded)}
       >
@@ -142,8 +150,11 @@ export const HistoryPanel = ({
               >
                 <Download className="w-4 h-4" />
               </button>
-              
-              <label className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors cursor-pointer" title="이력 가져오기">
+
+              <label
+                className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+                title="이력 가져오기"
+              >
                 <Upload className="w-4 h-4" />
                 <input
                   type="file"
@@ -167,10 +178,24 @@ export const HistoryPanel = ({
               </button>
             </>
           )}
-          
-          <div className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>
-            <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+
+          <div
+            className={`transition-transform duration-200 ${
+              isExpanded ? 'rotate-180' : ''
+            }`}
+          >
+            <svg
+              className="w-5 h-5 text-gray-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
             </svg>
           </div>
         </div>
@@ -191,15 +216,20 @@ export const HistoryPanel = ({
                 <div className="flex items-center space-x-2">
                   <input
                     type="checkbox"
-                    checked={selectedRecords.length === history.length && history.length > 0}
+                    checked={
+                      selectedRecords.length === history.length &&
+                      history.length > 0
+                    }
                     onChange={toggleSelectAll}
                     className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
                   />
                   <span className="text-sm text-gray-600">
-                    {selectedRecords.length > 0 ? `${selectedRecords.length}개 선택됨` : '전체 선택'}
+                    {selectedRecords.length > 0
+                      ? `${selectedRecords.length}개 선택됨`
+                      : '전체 선택'}
                   </span>
                 </div>
-                
+
                 {selectedRecords.length > 0 && (
                   <div className="flex items-center space-x-2">
                     <button
@@ -210,10 +240,14 @@ export const HistoryPanel = ({
                       <BarChart3 className="w-4 h-4 mr-1" />
                       비교하기
                     </button>
-                    
+
                     <button
                       onClick={() => {
-                        if (confirm(`선택된 ${selectedRecords.length}개 항목을 삭제하시겠습니까?`)) {
+                        if (
+                          confirm(
+                            `선택된 ${selectedRecords.length}개 항목을 삭제하시겠습니까?`
+                          )
+                        ) {
                           onDeleteRecords(selectedRecords);
                           setSelectedRecords([]);
                         }
@@ -229,7 +263,7 @@ export const HistoryPanel = ({
 
               {/* 이력 목록 */}
               <div className="space-y-2 max-h-96 overflow-y-auto">
-                {history.map(record => (
+                {history.map((record) => (
                   <div
                     key={record.id}
                     className={`p-3 border rounded-lg transition-colors ${
@@ -245,7 +279,7 @@ export const HistoryPanel = ({
                         onChange={() => toggleRecordSelection(record.id)}
                         className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 mt-0.5"
                       />
-                      
+
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-2">
                           <h4 className="text-sm font-medium text-gray-900">
@@ -257,32 +291,37 @@ export const HistoryPanel = ({
                                 onDeleteRecord(record.id);
                               }
                             }}
-                            className="text-red-500 hover:text-red-700 p-1"
+                            className="text-red-500 hover:text-red-700 p-1 rounded transition-colors"
                             title="삭제"
                           >
                             <X className="w-3 h-3" />
                           </button>
                         </div>
-                        
+
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-gray-600">
                           <div>
-                            <span className="font-medium">높이:</span> {Formatter.position(record.params.h0)}
+                            <span className="font-medium">높이:</span>{' '}
+                            {Formatter.position(record.params.h0)}
                           </div>
                           <div>
-                            <span className="font-medium">중력:</span> {Formatter.acceleration(record.params.g)}
+                            <span className="font-medium">중력:</span>{' '}
+                            {Formatter.acceleration(record.params.g)}
                           </div>
                           <div>
-                            <span className="font-medium">반발:</span> {record.params.e.toFixed(2)}
+                            <span className="font-medium">반발:</span>{' '}
+                            {record.params.e.toFixed(2)}
                           </div>
                           <div>
-                            <span className="font-medium">시간:</span> {Formatter.time(record.summary.totalTime)}
+                            <span className="font-medium">시간:</span>{' '}
+                            {Formatter.time(record.summary.totalTime)}
                           </div>
                         </div>
-                        
+
                         <div className="mt-2 text-xs text-gray-500">
-                          최대속도: {Formatter.velocity(record.summary.maxVelocity)} | 
-                          충돌: {record.summary.bounceCount}회 | 
-                          데이터: {record.data.length}개 포인트
+                          최대속도:{' '}
+                          {Formatter.velocity(record.summary.maxVelocity)} |
+                          충돌: {record.summary.bounceCount}회 | 데이터:{' '}
+                          {record.data.length}개 포인트
                         </div>
                       </div>
                     </div>
@@ -302,47 +341,62 @@ export const HistoryPanel = ({
               <h3 className="text-lg font-semibold">실험 결과 비교</h3>
               <button
                 onClick={() => setShowCompareChart(false)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-gray-500 hover:text-gray-700 p-1 rounded transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
             </div>
-            
+
             <div className="p-4">
               {/* 차트 옵션 */}
               <div className="mb-4 flex flex-wrap gap-4 items-center">
                 <select
                   value={chartOptions.type}
-                  onChange={e => setChartOptions(prev => ({ ...prev, type: e.target.value as ChartOptions['type'] }))}
-                  className="px-3 py-1 text-sm border border-gray-300 rounded-md"
+                  onChange={(e) =>
+                    setChartOptions((prev) => ({
+                      ...prev,
+                      type: e.target.value as ChartOptions['type'],
+                    }))
+                  }
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="position">위치-시간</option>
                   <option value="velocity">속도-시간</option>
                   <option value="acceleration">가속도-시간</option>
                   <option value="energy">에너지-시간</option>
                 </select>
-                
+
                 <label className="flex items-center space-x-2 text-sm">
                   <input
                     type="checkbox"
                     checked={chartOptions.showGrid}
-                    onChange={e => setChartOptions(prev => ({ ...prev, showGrid: e.target.checked }))}
-                    className="w-4 h-4 text-blue-600"
+                    onChange={(e) =>
+                      setChartOptions((prev) => ({
+                        ...prev,
+                        showGrid: e.target.checked,
+                      }))
+                    }
+                    className="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
                   />
                   <span>그리드</span>
                 </label>
-                
+
                 <label className="flex items-center space-x-2 text-sm">
                   <input
                     type="checkbox"
                     checked={chartOptions.showLegend}
-                    onChange={e => setChartOptions(prev => ({ ...prev, showLegend: e.target.checked }))}
-                    className="w-4 h-4 text-blue-600"
+                    onChange={(e) =>
+                      setChartOptions((prev) => ({
+                        ...prev,
+                        showLegend: e.target.checked,
+                      }))
+                    }
+                    className="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
                   />
                   <span>범례</span>
                 </label>
               </div>
-              
+
               {/* 차트 */}
               <CompareChart
                 records={selectedRecordData}

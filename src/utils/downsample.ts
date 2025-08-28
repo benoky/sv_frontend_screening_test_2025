@@ -13,7 +13,7 @@ import { PHYSICS_CONSTANTS } from '@/types/simulation.types';
  * @param targetPoints - 목표 데이터 포인트 수
  * @returns 다운샘플링된 데이터 배열
  */
-export function downsampleLTTB(data: RunPoint[], targetPoints: number): RunPoint[] {
+function downsampleLTTB(data: RunPoint[], targetPoints: number): RunPoint[] {
   if (data.length <= targetPoints) {
     return data;
   }
@@ -93,7 +93,7 @@ export function downsampleLTTB(data: RunPoint[], targetPoints: number): RunPoint
  * @param targetPoints - 목표 데이터 포인트 수
  * @returns 다운샘플링된 데이터 배열
  */
-export function downsampleUniform(data: RunPoint[], targetPoints: number): RunPoint[] {
+function downsampleUniform(data: RunPoint[], targetPoints: number): RunPoint[] {
   if (data.length <= targetPoints) {
     return data;
   }
@@ -117,7 +117,7 @@ export function downsampleUniform(data: RunPoint[], targetPoints: number): RunPo
  * @param valueKey - 비교할 값의 키 ('y', 'v', 'a' 등)
  * @returns 다운샘플링된 데이터 배열
  */
-export function downsamplePreserveExtremes(
+function downsamplePreserveExtremes(
   data: RunPoint[],
   targetPoints: number,
   valueKey: keyof Pick<RunPoint, 'y' | 'v' | 'a'> = 'y'
@@ -183,7 +183,7 @@ export function downsamplePreserveExtremes(
  * @param threshold - 변화율 임계값
  * @returns 다운샘플링된 데이터 배열
  */
-export function downsampleAdaptive(
+function downsampleAdaptive(
   data: RunPoint[],
   targetPoints: number,
   valueKey: keyof Pick<RunPoint, 'y' | 'v' | 'a'> = 'y',
@@ -242,7 +242,11 @@ export function downsampleSmart(
     adaptiveThreshold?: number;
   } = {}
 ): RunPoint[] {
-  const { preserveExtremes = false, valueKey = 'y', adaptiveThreshold = 0.1 } = options;
+  const {
+    preserveExtremes = false,
+    valueKey = 'y',
+    adaptiveThreshold = 0.1,
+  } = options;
 
   if (data.length <= targetPoints) {
     return data;
@@ -271,7 +275,10 @@ export function downsampleSmart(
  * @param valueKey - 비교할 값의 키
  * @returns 총 변화량
  */
-function calculateTotalVariation(data: RunPoint[], valueKey: keyof Pick<RunPoint, 'y' | 'v' | 'a'>): number {
+function calculateTotalVariation(
+  data: RunPoint[],
+  valueKey: keyof Pick<RunPoint, 'y' | 'v' | 'a'>
+): number {
   let totalVariation = 0;
 
   for (let i = 1; i < data.length; i++) {

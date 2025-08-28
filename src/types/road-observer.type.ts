@@ -43,13 +43,13 @@ export type Observer = Vehicle & {
  * Road type
  *
  * vehicles: List of vehicles on the road
- * observer: Observer object
+ * observer: Observer object (can be null during initialization)
  * width: Road width in pixels
  * length: Road length in pixels
  */
 export type Road = {
   vehicles: Vehicle[];
-  observer: Observer;
+  observer: Observer | null;
   width: number;
   length: number;
 };

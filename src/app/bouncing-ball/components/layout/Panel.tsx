@@ -24,7 +24,13 @@ interface PanelProps {
  */
 export const Panel = ({ children, width = 360, className }: PanelProps) => {
   return (
-    <div className={cn('bg-white border-r border-gray-200 flex-shrink-0', className)} style={{ width: `${width}px` }}>
+    <div
+      className={cn(
+        'bg-white border-r border-gray-200 flex-shrink-0',
+        className
+      )}
+      style={{ width: `${width}px` }}
+    >
       <Card className="h-full rounded-none border-0" size="sm">
         {/* 패널 본문 */}
         <div className="h-full overflow-y-auto">{children}</div>

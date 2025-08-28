@@ -78,7 +78,7 @@ export function useKeyCombo({ onDoubleSpace, onTripleSpace }: UseKeyComboCallbac
       return;
     }
 
-    // 1번 클릭 - 아무것도 하지 않음 (더 기다림)
+    // 1번 클릭 - 아무것도 하지 않음
   }, [enabled, onDoubleSpace, onTripleSpace, resetState]);
 
   const onKeyDown = useCallback(
