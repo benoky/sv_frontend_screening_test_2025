@@ -325,7 +325,7 @@ const CompareChart = ({
           {options.showTooltip && (
             <Tooltip
               formatter={formatTooltip}
-              labelFormatter={(label) =>
+              labelFormatter={(label: any) =>
                 `${xAxisLabel}: ${formatXAxis(label as number)}`
               }
               contentStyle={{
@@ -339,7 +339,7 @@ const CompareChart = ({
 
           {options.showLegend && (
             <Legend
-              formatter={(value) => {
+              formatter={(value: any) => {
                 const recordIndex = parseInt(value.split('_')[1]);
                 const record = records[recordIndex];
                 return record ? getRecordLabel(record) : value;
